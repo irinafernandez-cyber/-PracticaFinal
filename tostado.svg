@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="Tambor de tostado con granos">
+<rect width="480" height="320" fill="#ecd5ba"/>
+<rect x="90" y="90" width="260" height="140" rx="70" fill="#4a4a4a"/>
+<rect x="110" y="110" width="220" height="100" rx="50" fill="#2b1d16"/>
+<rect x="350" y="140" width="70" height="40" fill="#777"/><circle cx="430" cy="160" r="14" fill="#555"/>
+<g fill="#7a4a2b"><ellipse cx="170" cy="160" rx="22" ry="14" transform="rotate(-20 170 160)"/><ellipse cx="225" cy="175" rx="22" ry="14" transform="rotate(25 225 175)"/><ellipse cx="270" cy="150" rx="22" ry="14" transform="rotate(-10 270 150)"/></g>
+<g fill="#e8742a"><path d="M130 280 q10 -40 20 0z"/><path d="M180 285 q12 -50 24 0z"/><path d="M240 280 q10 -45 22 0z"/><path d="M290 285 q10 -40 20 0z"/></g>
+</svg>

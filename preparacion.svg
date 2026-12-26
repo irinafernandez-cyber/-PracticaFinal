@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="Taza de café con vapor">
+<rect width="480" height="320" fill="#d9c3a5"/>
+<path d="M190 70 q-20 30 0 55 q20 25 0 50" stroke="#fff" stroke-width="8" fill="none" opacity=".7" stroke-linecap="round"/>
+<path d="M240 60 q-20 30 0 55 q20 25 0 50" stroke="#fff" stroke-width="8" fill="none" opacity=".7" stroke-linecap="round"/>
+<path d="M290 70 q-20 30 0 55 q20 25 0 50" stroke="#fff" stroke-width="8" fill="none" opacity=".7" stroke-linecap="round"/>
+<path d="M150 190 h180 v40 a70 60 0 0 1 -70 60 h-40 a70 60 0 0 1 -70 -60z" fill="#f6efe4"/>
+<path d="M330 205 h25 a28 28 0 0 1 0 56 h-35" stroke="#f6efe4" stroke-width="14" fill="none"/>
+<ellipse cx="240" cy="190" rx="90" ry="14" fill="#3b2418"/><ellipse cx="240" cy="188" rx="70" ry="8" fill="#8a5a36"/>
+<ellipse cx="240" cy="300" rx="140" ry="12" fill="#00000022"/>
+</svg>

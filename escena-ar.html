@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Realidad aumentada · Coffee Lab</title>
+<script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.5/aframe/build/aframe-ar.js"></script>
+<style>
+  body{margin:0;overflow:hidden;font-family:"Segoe UI",system-ui,sans-serif}
+  #volver{position:fixed;top:12px;left:12px;z-index:10;background:#b3362b;color:#fff;padding:.6rem 1rem;border-radius:4px;text-decoration:none;font-weight:600}
+  #estado{position:fixed;top:12px;right:12px;z-index:10;background:rgba(43,29,22,.85);color:#fff;padding:.5rem .9rem;border-radius:999px;font-size:.95rem}
+  #estado.ok{background:#3f6a34}
+  #etapas{position:fixed;left:12px;right:12px;bottom:70px;z-index:10;display:flex;gap:8px;justify-content:center}
+  #etapas button{border:0;border-radius:999px;padding:.6rem 1.1rem;background:#e6d2b3;color:#2b1d16;font:600 1rem inherit;cursor:pointer}
+  #etapas button.on{background:#b3362b;color:#fff}
+  #ayuda{position:fixed;bottom:12px;left:12px;right:12px;z-index:10;text-align:center;color:#fff;background:rgba(43,29,22,.8);padding:.6rem;border-radius:6px;font-size:.95rem}
+  #orient{position:fixed;top:60px;left:12px;z-index:10;border:0;border-radius:4px;padding:.5rem .9rem;background:#e6d2b3;color:#2b1d16;font:600 .95rem inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<a id="volver" href="../index.html">Volver a la web</a>
+<div id="estado">Buscando marcador…</div>
+<button id="orient">Marcador: vertical</button>
+<div id="etapas"><button data-i="0">Cultivo</button><button data-i="1">Tostado</button><button data-i="2">Preparación</button></div>
+<div id="ayuda">Apunta al marcador Hiro entero y con buena luz. Elige una etapa o espera: cambian solas.</div>
+
+<a-scene embedded arjs="sourceType: webcam; trackingMethod: best; detectionMode: mono_and_matrix; matrixCodeType: 3x3; maxDetectionRate: 60; sourceWidth: 1280; sourceHeight: 720; displayWidth: 1280; displayHeight: 720; canvasWidth: 640; canvasHeight: 480; debugUIEnabled: false;" vr-mode-ui="enabled:false" renderer="logarithmicDepthBuffer:true">
+  <a-marker preset="hiro" id="marcador" smooth="true" smoothCount="12" smoothTolerance="0.01" smoothThreshold="4">
+    <a-entity id="conjunto" scale="0.5 0.5 0.5" rotation="-90 0 0">
+      <a-box width="1" height=".02" depth="1" color="#e6d2b3" opacity=".6"></a-box>
+
+      <a-entity id="m0">
+        <a-cylinder radius=".05" height=".6" position="0 .3 0" color="#5a3b24"></a-cylinder>
+        <a-sphere radius=".32" position="0 .75 0" scale="1 .8 1" color="#3f6a34"></a-sphere>
+        <a-sphere radius=".2" position="-.28 .6 .1" color="#4a7a3c"></a-sphere>
+        <a-sphere radius=".2" position=".28 .65 -.1" color="#4a7a3c"></a-sphere>
+        <a-sphere radius=".055" position=".12 .6 .3" color="#b3362b"></a-sphere>
+        <a-sphere radius=".055" position="-.12 .72 .3" color="#b3362b"></a-sphere>
+        <a-sphere radius=".055" position=".3 .75 .15" color="#b3362b"></a-sphere>
+        <a-sphere radius=".055" position="-.3 .55 .25" color="#7e9a3f"></a-sphere>
+      </a-entity>
+
+      <a-entity id="m1">
+        <a-box width=".9" height=".25" depth=".5" position="0 .125 0" color="#555"></a-box>
+        <a-entity position="0 .5 0" rotation="0 0 90">
+          <a-cylinder radius=".25" height=".8" color="#2f2f2f" animation="property:rotation;to:0 360 0;loop:true;dur:5000;easing:linear"></a-cylinder>
+        </a-entity>
+        <a-cone radius-bottom=".09" radius-top="0" height=".22" position="-.2 .3 .28" color="#e8742a" animation="property:scale;to:1 1.6 1;dir:alternate;loop:true;dur:350"></a-cone>
+        <a-cone radius-bottom=".09" radius-top="0" height=".22" position=".2 .3 .28" color="#e8742a" animation="property:scale;to:1 1.6 1;dir:alternate;loop:true;dur:450"></a-cone>
+        <a-sphere radius=".06" scale="1 .7 .7" position=".55 .05 .3" color="#7a4a2b"></a-sphere>
+        <a-sphere radius=".06" scale="1 .7 .7" position=".42 .05 .42" rotation="0 60 0" color="#7a4a2b"></a-sphere>
+        <a-sphere radius=".06" scale="1 .7 .7" position=".62 .05 .45" rotation="0 110 0" color="#7a4a2b"></a-sphere>
+      </a-entity>
+
+      <a-entity id="m2">
+        <a-cylinder radius=".28" height=".4" position="0 .22 0" color="#f6efe4"></a-cylinder>
+        <a-torus radius=".13" radius-tubular=".03" position=".33 .24 0" color="#f6efe4"></a-torus>
+        <a-circle id="cafe" radius=".25" rotation="-90 0 0" position="0 .43 0" color="#3b2418"></a-circle>
+        <a-sphere radius=".05" position="0 .55 0" color="#fff" opacity=".5" animation="property:position;to:0 1 0;loop:true;dur:2200"></a-sphere>
+        <a-sphere radius=".04" position=".08 .55 0" color="#fff" opacity=".5" animation="property:position;to:.08 .9 0;loop:true;dur:1800"></a-sphere>
+      </a-entity>
+
+      <a-entity id="cartel" position="0 1.05 0">
+        <a-plane width="1.5" height=".7" color="#faf6ef" opacity=".95"></a-plane>
+        <a-text id="cartel-texto" value="" align="center" color="#2b1d16" width="1.35" position="0 0 .01" wrap-count="26"></a-text>
+      </a-entity>
+    </a-entity>
+  </a-marker>
+  <a-entity camera></a-entity>
+</a-scene>
+
+<script>
+  var ETAPAS=[
+    {t:"Cultivo",d:"Las cerezas se recogen\ncuando están rojas."},
+    {t:"Tostado",d:"El tambor calienta el grano\ny desarrolla el aroma."},
+    {t:"Preparación",d:"Molienda, agua y tiempo\ndefinen el sabor."}
+  ];
+  var actual=0, auto=null;
+  function mostrar(i){
+    actual=i;
+    [0,1,2].forEach(function(k){ document.getElementById('m'+k).setAttribute('visible',k===i); });
+    document.getElementById('cartel-texto').setAttribute('value',ETAPAS[i].t+"\n"+ETAPAS[i].d);
+    document.querySelectorAll('#etapas button').forEach(function(b,k){b.classList.toggle('on',k===i)});
+  }
+  function arrancarAuto(){ clearInterval(auto); auto=setInterval(function(){mostrar((actual+1)%3)},6000); }
+  document.querySelectorAll('#etapas button').forEach(function(b){
+    b.addEventListener('click',function(){ mostrar(parseInt(b.dataset.i,10)); arrancarAuto(); });
+  });
+  var vertical=true;
+  document.getElementById('orient').addEventListener('click',function(){
+    vertical=!vertical;
+    document.getElementById('conjunto').setAttribute('rotation',vertical?'-90 0 0':'0 0 0');
+    this.textContent='Marcador: '+(vertical?'vertical':'sobre la mesa');
+  });
+  window.addEventListener('load',function(){
+    mostrar(0); arrancarAuto();
+    var m=document.getElementById('marcador'), e=document.getElementById('estado');
+    m.addEventListener('markerFound',function(){ e.textContent='Marcador detectado'; e.classList.add('ok'); });
+    m.addEventListener('markerLost',function(){ e.textContent='Buscando marcador…'; e.classList.remove('ok'); });
+  });
+</script>
+</body>
+</html>

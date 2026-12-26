@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coffee Lab: descubre lo que hay detrás de una taza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="recursos/css/estilo.css">
+</head>
+<body>
+<nav class="barra" aria-label="Navegación principal">
+  <span class="marca">Coffee Lab</span>
+  <a href="#cultivo">Cultivo</a><a href="#tostado">Tostado</a><a href="#preparacion">Preparación</a><a href="#ar">Realidad aumentada</a>
+</nav>
+
+<iframe class="escena" src="recursos/escena-3d.html" title="Escena 3D de Coffee Lab: tres estaciones del proceso del café" allow="fullscreen"></iframe>
+<div class="pie-escena">Arrastra para mirar, usa W A S D para moverte o pulsa una estación para ir a ella.</div>
+
+<div class="ruta" aria-hidden="true"><span>Cereza</span><i></i><span>Grano tostado</span><i></i><span>Taza</span></div>
+
+<main>
+  <section id="cultivo" class="etapa">
+    <div class="foto"><img src="recursos/img/cultivo.svg" alt="Rama de cafeto con cerezas rojas y verdes"></div>
+    <div>
+      <h2>Cultivo y recolección</h2>
+      <p>El café es la semilla de un fruto rojo llamado cereza. El cafeto crece en zonas tropicales a altitud y tarda entre tres y cuatro años en dar su primera cosecha.</p>
+      <ul class="datos">
+        <li>Las cerezas maduran de forma desigual, por eso se recogen a mano o por pasadas.</li>
+        <li>Cada cereza guarda normalmente dos granos.</li>
+        <li>Después se despulpa, se lava o se seca al sol y se retira el pergamino.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="tostado" class="etapa inv">
+    <div class="foto"><img src="recursos/img/tostado.svg" alt="Tambor de tostado con granos de café y llamas debajo"></div>
+    <div>
+      <h2>Tostado</h2>
+      <p>El grano verde apenas huele. Al tostarlo en un tambor giratorio, entre unos 180 y 230 °C, pierde agua, cambia de color y desarrolla los aromas.</p>
+      <div class="tuestes" role="group" aria-label="Nivel de tueste">
+        <button aria-pressed="true" data-c="#a8672f" data-t="Tueste claro: más acidez y notas frutales.">Claro</button>
+        <button aria-pressed="false" data-c="#6b4128" data-t="Tueste medio: equilibrio entre acidez y cuerpo.">Medio</button>
+        <button aria-pressed="false" data-c="#2b1d16" data-t="Tueste oscuro: más amargor y sabor a caramelo quemado.">Oscuro</button>
+      </div>
+      <div class="muestra"><div class="grano" id="grano"></div><p id="tueste-txt" aria-live="polite">Tueste claro: más acidez y notas frutales.</p></div>
+    </div>
+  </section>
+
+  <section id="preparacion" class="etapa">
+    <div class="foto"><img src="recursos/img/preparacion.svg" alt="Taza de café humeante"></div>
+    <div>
+      <h2>Preparacion</h2>
+      <p>Moler el grano justo antes de preparar el café conserva sus aromas. La molienda, la temperatura del agua y el tiempo de contacto deciden el resultado final.</p>
+      <ul class="datos">
+        <li>Espresso: presión y poco tiempo.</li>
+        <li>Filtro: el agua pasa por gravedad.</li>
+        <li>Cafetera italiana: vapor y presión suave.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="ar">
+    <div class="band">
+      <div>
+        <h2>Lleva la taza a tu mesa</h2>
+        <p>Con la cámara de tu móvil o portátil, la web reconoce un marcador y muestra encima una taza 3D con la información de cada etapa.</p>
+        <ol class="pasos">
+          <li>Abre la web desde un servidor local o HTTPS para que el navegador permita la cámara.</li>
+          <li>Abre o imprime el marcador Hiro.</li>
+          <li>Pulsa el botón, acepta el permiso y apunta al marcador.</li>
+          <li>Toca la taza para cambiar de etapa.</li>
+        </ol>
+        <p><a class="btn" href="recursos/escena-ar.html">Iniciar experiencia AR</a></p>
+      </div>
+      <img class="marcador" src="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/hiro.png" alt="Marcador Hiro de AR.js">
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Coffee Lab · Práctica de Realidad Mixta · Irina Fernández Jiménez.<br>
+  Tecnología: <a href="https://aframe.io">A-Frame</a> y <a href="https://ar-js-org.github.io/AR.js-Docs/">AR.js</a>. Ilustraciones propias en SVG.</p>
+</footer>
+
+<script>
+  document.querySelectorAll('.tuestes button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.tuestes button').forEach(function(o){o.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');
+      document.getElementById('grano').style.background=b.dataset.c;
+      document.getElementById('tueste-txt').textContent=b.dataset.t;
+    });
+  });
+</script>
+</body>
+</html>

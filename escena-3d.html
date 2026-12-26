@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escena 3D · Coffee Lab</title>
+<script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
+<style>
+  body{margin:0;font-family:"Segoe UI",system-ui,sans-serif}
+  #hud{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;background:linear-gradient(transparent,rgba(43,29,22,.85))}
+  #hud button{border:0;border-radius:4px;padding:.55rem .9rem;background:#e6d2b3;color:#2b1d16;font-weight:600;cursor:pointer}
+  #hud button.on{background:#b3362b;color:#fff}
+  #info{position:fixed;top:10px;left:10px;right:10px;max-width:380px;z-index:10;background:rgba(250,246,239,.94);color:#2b1d16;padding:.7rem .9rem;border-radius:6px;font-size:.95rem}
+  #info b{display:block;font-size:1.05rem;margin-bottom:.2rem}
+  #titulo{position:fixed;inset:0 0 70px 0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;pointer-events:none;text-shadow:0 2px 14px rgba(43,29,22,.7);transition:opacity .8s}
+  #titulo h1{font:400 clamp(2.4rem,9vw,5rem)/1.05 "Young Serif",Georgia,serif;margin:0 0 .4rem}
+  #titulo p{margin:0;font-size:1.1rem}
+  #titulo.oculto{opacity:0}
+</style>
+</head>
+<body>
+<div id="titulo"><h1>Del cafeto<br>a la taza</h1><p>Elige una estación para empezar</p></div>
+<div id="info" style="display:none"></div>
+<div id="hud">
+  <button data-k="cultivo">Cultivo</button><button data-k="tostado">Tostado</button><button data-k="preparacion">Preparación</button>
+</div>
+
+<a-scene vr-mode-ui="enabled:false" renderer="colorManagement:true" background="color:#e9c9a0" fog="type:linear;color:#e9c9a0;near:12;far:38">
+  <a-entity id="rig" position="0 0 6">
+    <a-entity camera="fov:70" position="0 1.6 0" look-controls wasd-controls="acceleration:30"></a-entity>
+  </a-entity>
+  <a-entity cursor="rayOrigin:mouse" raycaster="objects:.clickable"></a-entity>
+
+  <a-entity light="type:ambient;intensity:.7"></a-entity>
+  <a-entity light="type:directional;intensity:.8" position="3 8 4"></a-entity>
+  <a-plane rotation="-90 0 0" width="40" height="30" color="#a8b77f"></a-plane>
+  <a-circle rotation="-90 0 0" radius="3" position="-7 .01 0" color="#7d9a5c"></a-circle>
+  <a-circle rotation="-90 0 0" radius="3" position="0 .01 0" color="#b99a73"></a-circle>
+  <a-circle rotation="-90 0 0" radius="3" position="7 .01 0" color="#d8bf9a"></a-circle>
+  <a-sky color="#e9c9a0"></a-sky>
+
+
+  <a-entity position="-10 0 -3" scale="1 1 1"><a-cylinder radius=".12" height="1.6" position="0 .8 0" color="#5a3b24"></a-cylinder><a-sphere radius=".8" position="0 1.9 0" scale="1 .8 1" color="#3f6a34"></a-sphere><a-sphere radius=".09" position=".4 1.5 .6" color="#b3362b"></a-sphere></a-entity>
+  <a-entity position="-9 0 2" scale=".9 .9 .9"><a-cylinder radius=".12" height="1.6" position="0 .8 0" color="#5a3b24"></a-cylinder><a-sphere radius=".8" position="0 1.9 0" scale="1 .8 1" color="#3f6a34"></a-sphere><a-sphere radius=".09" position=".4 1.5 .6" color="#b3362b"></a-sphere></a-entity>
+  <a-entity position="-4 0 -4" scale="1.1 1.1 1.1"><a-cylinder radius=".12" height="1.6" position="0 .8 0" color="#5a3b24"></a-cylinder><a-sphere radius=".8" position="0 1.9 0" scale="1 .8 1" color="#3f6a34"></a-sphere><a-sphere radius=".09" position=".4 1.5 .6" color="#b3362b"></a-sphere></a-entity>
+  <a-entity position="10 0 -4" scale="1 1 1"><a-cylinder radius=".12" height="1.6" position="0 .8 0" color="#5a3b24"></a-cylinder><a-sphere radius=".8" position="0 1.9 0" scale="1 .8 1" color="#3f6a34"></a-sphere><a-sphere radius=".09" position=".4 1.5 .6" color="#b3362b"></a-sphere></a-entity>
+  <a-entity position="4 0 -5" scale="1.2 1.2 1.2"><a-cylinder radius=".12" height="1.6" position="0 .8 0" color="#5a3b24"></a-cylinder><a-sphere radius=".8" position="0 1.9 0" scale="1 .8 1" color="#3f6a34"></a-sphere><a-sphere radius=".09" position=".4 1.5 .6" color="#b3362b"></a-sphere></a-entity>
+
+  <a-entity id="est-cultivo" class="clickable" data-k="cultivo" position="-7 0 0">
+    <a-cylinder radius=".18" height="2.2" position="0 1.1 0" color="#5a3b24"></a-cylinder>
+    <a-sphere radius="1.1" position="0 2.6 0" scale="1 .8 1" color="#3f6a34"></a-sphere>
+    <a-sphere radius=".7" position="-.9 2.2 .3" color="#4a7a3c"></a-sphere>
+    <a-sphere radius=".7" position=".9 2.3 -.2" color="#4a7a3c"></a-sphere>
+    <a-sphere radius=".13" position=".5 2 .85" color="#b3362b"></a-sphere>
+    <a-sphere radius=".13" position="-.4 2.1 .9" color="#b3362b"></a-sphere>
+    <a-sphere radius=".13" position=".1 1.75 .95" color="#b3362b"></a-sphere>
+    <a-sphere radius=".13" position="-.9 1.9 .75" color="#7e9a3f"></a-sphere>
+    <a-text value="Cultivo" align="center" width="8" position="0 4.1 0" color="#2b1d16"></a-text>
+  </a-entity>
+
+  <a-entity id="est-tostado" class="clickable" data-k="tostado" position="0 0 0">
+    <a-box width="2.4" height=".8" depth="1.2" position="0 .4 0" color="#555"></a-box>
+    <a-entity position="0 1.4 0" rotation="0 0 90">
+      <a-cylinder radius=".6" height="2.2" color="#2f2f2f" animation="property:rotation;to:0 360 0;loop:true;dur:6000;easing:linear"></a-cylinder>
+    </a-entity>
+    <a-cone radius-bottom=".25" radius-top="0" height=".5" position="-.6 .95 .75" color="#e8742a" animation="property:scale;to:1 1.5 1;dir:alternate;loop:true;dur:400"></a-cone>
+    <a-cone radius-bottom=".25" radius-top="0" height=".5" position=".6 .95 .75" color="#e8742a" animation="property:scale;to:1 1.5 1;dir:alternate;loop:true;dur:500"></a-cone>
+    <a-sphere radius=".12" scale="1 .7 .7" position="1.4 .12 1" color="#7a4a2b"></a-sphere>
+    <a-sphere radius=".12" scale="1 .7 .7" position="1.7 .12 .8" color="#7a4a2b"></a-sphere>
+    <a-sphere radius=".12" scale="1 .7 .7" position="1.3 .12 1.3" rotation="0 20 0" color="#7a4a2b"></a-sphere><a-sphere radius=".12" scale="1 .7 .7" position="1.6 .12 1.1" rotation="0 70 0" color="#7a4a2b"></a-sphere><a-sphere radius=".12" scale="1 .7 .7" position="1.9 .12 1.3" rotation="0 120 0" color="#7a4a2b"></a-sphere><a-sphere radius=".12" scale="1 .7 .7" position="1.5 .12 1.5" rotation="0 40 0" color="#7a4a2b"></a-sphere><a-sphere radius=".12" scale="1 .7 .7" position="1.8 .12 1.6" rotation="0 95 0" color="#7a4a2b"></a-sphere>
+    <a-text value="Tostado" align="center" width="8" position="0 3.2 0" color="#2b1d16"></a-text>
+  </a-entity>
+
+  <a-entity id="est-preparacion" class="clickable" data-k="preparacion" position="7 0 0">
+    <a-box width="2.2" height=".9" depth="1.4" position="0 .45 0" color="#8a5a36"></a-box>
+    <a-cylinder radius=".35" height=".45" position="0 1.12 0" color="#f6efe4"></a-cylinder>
+    <a-circle radius=".3" rotation="-90 0 0" position="0 1.35 0" color="#3b2418"></a-circle>
+    <a-torus radius=".2" radius-tubular=".05" position=".4 1.15 0" color="#f6efe4"></a-torus>
+    <a-sphere radius=".1" position="0 1.6 0" color="#fff" opacity=".5" animation="property:position;to:0 2.4 0;loop:true;dur:2500"></a-sphere>
+    <a-sphere radius=".08" position=".1 1.6 0" color="#fff" opacity=".5" animation="property:position;to:.1 2.2 0;loop:true;dur:2000"></a-sphere>
+    <a-text value="Preparación" align="center" width="8" position="0 3.2 0" color="#2b1d16"></a-text>
+  </a-entity>
+</a-scene>
+
+<script>
+  var ETAPAS = {
+    cultivo:{x:-7,t:"Cultivo y recolección",d:"Las cerezas de café maduran de forma desigual y se recogen cuando están rojas."},
+    tostado:{x:0,t:"Tostado",d:"Un tambor giratorio calienta el grano verde y desarrolla color y aroma."},
+    preparacion:{x:7,t:"Preparación",d:"La molienda, el agua y el tiempo de contacto definen el sabor de la taza."}
+  };
+  function ir(k){
+    var e = ETAPAS[k]; if(!e) return;
+    document.getElementById('titulo').classList.add('oculto');
+    document.getElementById('info').style.display='block';
+    document.getElementById('rig').setAttribute('animation',
+      {property:'position', to:e.x+' 0 4.5', dur:1200, easing:'easeInOutQuad'});
+    document.getElementById('info').innerHTML = '<b>'+e.t+'</b>'+e.d;
+    document.querySelectorAll('#hud button').forEach(function(b){b.classList.toggle('on', b.dataset.k===k)});
+  }
+  document.querySelectorAll('#hud button').forEach(function(b){b.addEventListener('click',function(){ir(b.dataset.k)})});
+  AFRAME.registerComponent('estacion',{
+    init:function(){ var k=this.el.dataset.k; this.el.addEventListener('click',function(){ir(k)}); }
+  });
+  document.addEventListener('DOMContentLoaded',function(){
+    document.querySelectorAll('.clickable[data-k]').forEach(function(el){el.setAttribute('estacion','')});
+  });
+</script>
+</body>
+</html>
